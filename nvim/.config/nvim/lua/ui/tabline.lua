@@ -108,7 +108,8 @@ function M.render()
     local errors = diagnostics[vim.diagnostic.severity.ERROR] or 0
     local warnings = diagnostics[vim.diagnostic.severity.WARN] or 0
     local modified = vim.bo[buf].modified and " ●" or ""
-    local icon, icon_source_hl = icon_for(names[buf])
+    local buf_name = vim.api.nvim_buf_get_name(buf)
+    local icon, icon_source_hl = icon_for(buf_name ~= "" and buf_name or names[buf])
     local icon_hl = tab_icon_highlight(icon_source_hl, selected)
 
     parts[#parts + 1] = base_hl

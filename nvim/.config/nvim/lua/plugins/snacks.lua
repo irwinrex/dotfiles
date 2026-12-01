@@ -388,7 +388,7 @@ return {
   end,
   keys = {
     {
-      "<leader>l",
+      "<leader>L",
       function() require("lazy").show() end,
       desc = "Lazy Dashboard",
     },

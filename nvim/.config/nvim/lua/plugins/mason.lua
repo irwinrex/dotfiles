@@ -6,14 +6,14 @@ return {
     lazy = false,
   },
   {
-    "williamboman/mason.nvim",
+    "mason-org/mason.nvim",
     event = "VeryLazy",
     build = ":MasonUpdate",
     cmd = "Mason",
     opts = {},
   },
   {
-    "williamboman/mason-lspconfig.nvim",
+    "mason-org/mason-lspconfig.nvim",
     event = "VeryLazy",
     dependencies = { "mason.nvim", "neovim/nvim-lspconfig" },
     opts = {

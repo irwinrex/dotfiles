@@ -42,6 +42,7 @@ return {
     require("nvim-treesitter").install(parsers)
 
     vim.api.nvim_create_autocmd("FileType", {
+      group = vim.api.nvim_create_augroup("TreesitterStart", { clear = true }),
       callback = function(args)
         start_treesitter(args.buf)
       end,

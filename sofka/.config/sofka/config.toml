@@ -14,6 +14,11 @@ columns = [
   { name = "VERSION", builtin = "VERSION", wide = true },
   # Instance Type label (RFC 6901 escaped)
   { name = "INSTANCE-TYPE", path = "/metadata/labels/node.kubernetes.io~1instance-type" },
+  # Instance tier: spot vs on-demand (EKS label first, then Karpenter)
+  { name = "CAPACITY-TYPE", path = [
+    "/metadata/labels/eks.amazonaws.com~1capacityType",
+    "/metadata/labels/karpenter.sh~1capacity-type",
+  ] },
   # EKS Nodegroup label (fixed width so it does not overflow the screen)
   { name = "NODEGROUP", path = "/metadata/labels/eks.amazonaws.com~1nodegroup", width = 18 },
   # Karpenter NodeClass / NodePool (if present)

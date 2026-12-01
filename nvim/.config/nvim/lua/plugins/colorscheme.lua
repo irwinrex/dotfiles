@@ -148,7 +148,7 @@ return {
             BufferTabDiagnosticError = { fg = colors.red, bg = colors.mantle, bold = true },
             BufferTabDiagnosticWarn = { fg = colors.yellow, bg = colors.mantle, bold = true },
             BufferTabDiagnosticErrorSel = { fg = colors.red, bg = colors.mauve, bold = true },
-            BufferTabDiagnosticWarnSel = { fg = colors.crust, bg = colors.mauve, bold = true },
+            BufferTabDiagnosticWarnSel = { fg = colors.yellow, bg = colors.mauve, bold = true },
           }
 
           local notifier_colors = {

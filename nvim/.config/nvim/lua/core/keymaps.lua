@@ -32,7 +32,7 @@ map("n", "N", "Nzzzv", opts)
 -- Quick save
 map({ "n", "x" }, "<leader>w", "<cmd>write<CR>", opts)
 map({ "n", "x" }, "<leader>q", "<cmd>quit<CR>", opts)
-map({ "n", "x" }, "<leader>qq", "<cmd>qa!<CR>", opts)
+map({ "n", "x" }, "<leader>Q", "<cmd>qa!<CR>", opts)
 
 -- Clear search highlight
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", opts)

@@ -4,6 +4,13 @@
 -- startup before this ft plugin activates). This file only declares plugins
 -- and Rust-buffer keymaps/autocmds.
 
+local standalone_name = "rust-analyzer-standalone"
+
+local function rust_lsp_client(bufnr)
+  return vim.lsp.get_clients({ bufnr = bufnr, name = "rust-analyzer" })[1]
+    or vim.lsp.get_clients({ bufnr = bufnr, name = standalone_name })[1]
+end
+
 local function rust_buffer_keymaps(bufnr)
   local function opts(desc) return { buffer = bufnr, silent = true, desc = desc } end
   local function cmd(c) return "<cmd>" .. c .. "<CR>" end
@@ -22,14 +29,18 @@ local function rust_buffer_keymaps(bufnr)
   -- Reformat selection (JetBrains Ctrl+Alt+Shift+R parity); requires RA's
   -- textDocument/rangeFormatting. Esc falls back to rustfmt via conform.
   vim.keymap.set("v", "<leader>rf", function()
-    local client = vim.lsp.get_clients({ bufnr = bufnr, name = "rust-analyzer" })[1]
-      or vim.lsp.get_clients({ bufnr = bufnr, name = "rust-analyzer-standalone" })[1]
+    local client = rust_lsp_client(bufnr)
+    local a = vim.fn.getpos("v")
+    local b = vim.fn.getpos(".")
+    if a[2] > b[2] or (a[2] == b[2] and a[3] > b[3]) then
+      a, b = b, a
+    end
     vim.lsp.buf.format({
       name = client and client.name or "rust-analyzer",
       async = true,
       range = {
-        start = { vim.fn.getpos("'<")[2], vim.fn.getpos("'<")[3] - 1 },
-        ["end"] = { vim.fn.getpos("'>")[2], vim.fn.getpos("'>")[3] },
+        start = { a[2], math.max(a[3] - 1, 0) },
+        ["end"] = { b[2], b[3] },
       },
     })
   end, opts("Rust format selection"))
@@ -45,13 +56,6 @@ end
 
 local function enable_rust_inlay(bufnr)
   pcall(vim.lsp.inlay_hint.enable, true, { bufnr = bufnr })
-end
-
-local standalone_name = "rust-analyzer-standalone"
-
-local function rust_lsp_client(bufnr)
-  return vim.lsp.get_clients({ bufnr = bufnr, name = "rust-analyzer" })[1]
-    or vim.lsp.get_clients({ bufnr = bufnr, name = standalone_name })[1]
 end
 
 local function project_manifest(path)

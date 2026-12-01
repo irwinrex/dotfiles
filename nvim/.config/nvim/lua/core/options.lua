@@ -1,7 +1,8 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
-vim.opt.diffopt = "internal,filler,closeoff,indent-heuristic,algorithm:histogram,linematch:60"
+vim.opt.diffopt = "internal,filler,closeoff,indent-heuristic,algorithm:histogram,linematch:60,inline:char"
+vim.opt.winborder = "rounded"
 vim.opt.autoread = true
 vim.opt.backspace = { "indent", "eol", "start" }
 -- Defer so the macOS pasteboard provider does not block the first frame.
@@ -39,10 +40,7 @@ vim.opt.shiftwidth = 2
 vim.opt.expandtab = true
 vim.opt.softtabstop = 2
 
-vim.opt.lazyredraw = false
 vim.opt.synmaxcol = 240
-
-vim.opt.termguicolors = true
 
 -- Hide the end-of-buffer `~` filler.
 vim.opt.fillchars:append({ eob = " " })

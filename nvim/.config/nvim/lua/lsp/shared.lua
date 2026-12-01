@@ -34,23 +34,23 @@ vim.lsp.config("*", {
       local clients = vim.lsp.get_clients({ bufnr = bufnr })
       if #clients == 0 then return end
       local names = vim.tbl_map(function(c) return c.name end, clients)
-      vim.lsp.stop_client(clients, true)
+      for _, client in ipairs(clients) do
+        client:stop(true)
+      end
       vim.defer_fn(function()
         pcall(vim.api.nvim_exec_autocmds, "FileType", { buffer = bufnr })
       end, 300)
       vim.notify("Restarting " .. table.concat(names, ", "), vim.log.levels.INFO)
     end, bufopts("Restart LSP server"))
-    vim.keymap.set("n", "<leader>f", function()
-      if vim.bo[bufnr].filetype == "go" then
-        vim.lsp.buf.format({ bufnr = bufnr, name = "gopls", async = true })
-      elseif vim.bo[bufnr].filetype == "rust" then
-        local name = vim.lsp.get_clients({ bufnr = bufnr, name = "rust-analyzer" })[1]
-            and "rust-analyzer"
-          or "rust-analyzer-standalone"
-        vim.lsp.buf.format({ bufnr = bufnr, name = name, async = true })
-      else
-        require("conform").format({ async = true, lsp_format = "fallback" })
-      end
-    end, bufopts("Format buffer"))
+
+    if client:supports_method("textDocument/codeLens") then
+      vim.lsp.codelens.enable(true, { bufnr = bufnr })
+    end
+    if client:supports_method("textDocument/documentColor") then
+      vim.lsp.document_color.enable(true, bufnr)
+    end
+    if client:supports_method("textDocument/linkedEditingRange") then
+      vim.lsp.linked_editing_range.enable(true, bufnr)
+    end
   end,
 })
