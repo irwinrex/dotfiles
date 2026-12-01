@@ -7,4 +7,6 @@ views:
       - ROLE
       - VERSION
       - INSTANCE-TYPE:.metadata.labels.node\.kubernetes\.io/instance-type
+      - CAPACITY-TYPE:.metadata.labels.eks\.amazonaws\.com/capacityType
+      - KARPENTER-CAPACITY:.metadata.labels.karpenter\.sh/capacity-type
       - NODEGROUP:.metadata.labels.eks\.amazonaws\.com/nodegroup
