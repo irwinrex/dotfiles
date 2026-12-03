@@ -10,3 +10,32 @@ views:
       - CAPACITY-TYPE:.metadata.labels.eks\.amazonaws\.com/capacityType
       - KARPENTER-CAPACITY:.metadata.labels.karpenter\.sh/capacity-type
       - NODEGROUP:.metadata.labels.eks\.amazonaws\.com/nodegroup
+      # Allocatable and live usage values
+      - CPU/A|R
+      - CPU|R
+      - MEM/A|R
+      - MEM|R
+      - PODS|R
+      # Percentages at the end
+      - '%CPU'
+      - '%MEM'
+      - AGE
+
+  v1/pods:
+    sortColumn: NAME:asc
+    columns:
+      - NAME
+      - READY
+      - STATUS
+      - RESTARTS
+      # k9s exposes request:limit as one column (CPU/RL, MEM/RL)
+      - CPU|R
+      - CPU/RL|S
+      - MEM|R
+      - MEM/RL|S
+      # Percentages at the end
+      - '%CPU/R'
+      - '%CPU/L'
+      - '%MEM/R'
+      - '%MEM/L'
+      - AGE

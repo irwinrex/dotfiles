@@ -25,14 +25,15 @@ columns = [
   { name = "NODECLASS", path = "/metadata/labels/karpenter.k8s.aws~1ec2nodeclass", wide = true },
   { name = "NODEPOOL", path = "/metadata/labels/karpenter.sh~1nodepool", wide = true },
   # Allocatable CPU and Memory (Node capacity available for scheduling)
-  { name = "CPU/A", path = "/status/allocatable/cpu", type = "quantity", format = "cpu", wide = true },
-  { name = "MEM/A", path = "/status/allocatable/memory", type = "quantity", format = "memory", wide = true },
-  # Live Usage & Utilization percentage
+  { name = "CPU/A", path = "/status/allocatable/cpu", type = "quantity", format = "cpu" },
+  { name = "MEM/A", path = "/status/allocatable/memory", type = "quantity", format = "memory" },
+  # Live usage values
   { name = "CPU", metric = "cpu" },
-  { name = "%CPU", metric = "node-cpu-utilization" },
   { name = "MEM", metric = "memory" },
-  { name = "%MEM", metric = "node-memory-utilization" },
   { name = "PODS", metric = "node-pods" },
+  # Percentages at the end
+  { name = "%CPU", metric = "node-cpu-utilization" },
+  { name = "%MEM", metric = "node-memory-utilization" },
   { name = "AGE", builtin = "AGE" },
 ]
 
@@ -76,13 +77,15 @@ columns = [
   { name = "READY", builtin = "READY" },
   { name = "STATUS", builtin = "STATUS" },
   { name = "RESTARTS", builtin = "RESTARTS" },
-  { name = "CPU", metric = "cpu" },
-  { name = "%CPU", metric = "cpu-request-utilization" },
-  { name = "MEM", metric = "memory" },
-  { name = "%MEM", metric = "memory-request-utilization" },
+  # Values first: request, current usage, limit
   { name = "CPU/R", metric = "cpu-request" },
+  { name = "CPU", metric = "cpu" },
   { name = "CPU/L", metric = "cpu-limit" },
   { name = "MEM/R", metric = "memory-request" },
+  { name = "MEM", metric = "memory" },
   { name = "MEM/L", metric = "memory-limit" },
+  # Percentages at the end
+  { name = "%CPU", metric = "cpu-request-utilization" },
+  { name = "%MEM", metric = "memory-request-utilization" },
   { name = "AGE", builtin = "AGE" },
 ]
